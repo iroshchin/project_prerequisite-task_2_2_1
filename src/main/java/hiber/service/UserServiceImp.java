@@ -16,8 +16,15 @@ public class UserServiceImp implements UserService {
 
    @Transactional
    @Override
-   public void add(User user) {
+   public User add(User user) {
       userDao.add(user);
+      return user;
+   }
+
+   @Transactional
+   @Override
+   public User getUserByCar(String model, int series) {
+      return userDao.getUserByCar(model, series);
    }
 
    @Transactional(readOnly = true)
