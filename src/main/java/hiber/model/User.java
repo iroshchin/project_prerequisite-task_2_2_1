@@ -6,8 +6,8 @@ import javax.persistence.*;
 @Table(name = "users")
 public class User {
 
-@OneToOne (cascade = CascadeType.PERSIST)
-@JoinColumn(name = "car_id")
+@OneToOne (cascade = CascadeType.ALL)
+@JoinColumn(name = "car_id", unique = true)
 private Car car;
 
    @Id
